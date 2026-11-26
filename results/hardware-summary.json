@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "record_type": "manually_transcribed_hardware_test_summary",
+  "test_date": "2026-11-05",
+  "device": {
+    "model": "Brocade VDX 6740",
+    "nos": "6.0.2h",
+    "board_id": "0x83",
+    "hardware_revision": 7,
+    "fpga_version": "0x002333a3",
+    "python": "3.3.2",
+    "units_tested": 1,
+    "fan_assemblies": 2,
+    "rotors_per_assembly": 3,
+    "temperature_sensors": 4,
+    "preexisting_condition": "PSU2 fault indication present before experiments"
+  },
+  "measurement": {
+    "rpm_formula_python": "(1351320 // (counter * 4)) | 1",
+    "accepted_counter_range_inclusive": [1, 254],
+    "required_enable_register": 3,
+    "valid_frames_required": 3,
+    "tach_acquisition_deadline_ms": 250,
+    "temperature_read_timeout_seconds": 4,
+    "reported_assembly_rpm": "Minimum of the three rotor RPM medians over three valid frames",
+    "hardware_atomic_snapshot_guaranteed": false
+  },
+  "control": {
+    "nominal_modulation_hz": 20,
+    "lower_strategy": "Normal mode plus common fan-enable modulation",
+    "upper_strategy": "Both assemblies continuously enabled; common normal/high mode modulation",
+    "target_argument_range_rpm": [2200, 6000],
+    "duration_argument_range_seconds": [30, 3600],
+    "every_target_in_argument_range_tested": false,
+    "final_tracking_tolerance_rpm_formula": "max(120, floor(target_rpm * 0.05))",
+    "tracking_samples": 20,
+    "requested_sample_interval_seconds": 1,
+    "temperature_abort_at_or_above_celsius": 55,
+    "valid_rotor_abort_below_rpm": 1800,
+    "heartbeat_limit_seconds": 6
+  },
+  "target_tests": [
+    {
+      "target_rpm": 2400,
+      "duration_seconds": 120,
+      "mean_rpm_last_20_samples": [2391.3, 2360.6],
+      "all_last_20_samples_within_120_rpm": true,
+      "normal_restoration_observed": true,
+      "version_note": "Before upper-strategy and tracking-result changes; lower control and telemetry retained in final source"
+    },
+    {
+      "target_rpm": 2600,
+      "duration_seconds": 120,
+      "mean_rpm_last_20_samples": [2598.0, 2573.1],
+      "all_last_20_samples_within_120_rpm": true,
+      "normal_restoration_observed": true,
+      "version_note": "Before upper-strategy and tracking-result changes; lower control and telemetry retained in final source"
+    },
+    {
+      "target_rpm": 4000,
+      "duration_seconds": 120,
+      "mean_rpm_last_20_samples": [4012.4, 3968.1],
+      "min_rpm_last_20_samples": [3975, 3929],
+      "max_rpm_last_20_samples": [4071, 4021],
+      "configured_tolerance_rpm": 200,
+      "within_configured_tolerance": true,
+      "normal_restoration_observed": true,
+      "version_note": "Final source"
+    }
+  ],
+  "earlier_unsuccessful_4000_tests": [
+    {
+      "strategy": "Fixed high mode plus enable modulation",
+      "result": "Aborted around 80 seconds after platform mode changed to normal"
+    },
+    {
+      "strategy": "Normal/high mode modulation",
+      "duration_seconds": 120,
+      "mean_rpm_last_20_samples": [4024.9, 3994.3],
+      "configured_tolerance_rpm": 120,
+      "within_configured_tolerance": false,
+      "exact_outlier_not_recorded_in_summary": true,
+      "result": "Failure reported and emergency high cooling applied"
+    }
+  ],
+  "watchdog_tests": [
+    {
+      "monitor_signal": "SIGSTOP",
+      "independent_actuator_left_running": true,
+      "high_register_state_observed_after_seconds": 6.059,
+      "rpm_measured_two_seconds_after_high_state": [6033, 5927],
+      "normal_restoration_after_test": true,
+      "version_note": "Final source; monitor was controlling near 2400 RPM before injection"
+    },
+    {
+      "monitor_signal": "SIGKILL",
+      "independent_actuator_left_running": true,
+      "high_register_state_observed_after_seconds": 0.027,
+      "rpm_measured_two_seconds_after_high_state": [6033, 6033],
+      "normal_restoration_after_test": true,
+      "version_note": "Final source; monitor was controlling near 2400 RPM before injection"
+    }
+  ],
+  "maximum_temperature_during_target_tests_celsius": 51,
+  "final_audit": {
+    "fan_enable_register": 3,
+    "fan_pwm_control_register": 25,
+    "debug_level": 0,
+    "rpm": [3017, 2989],
+    "temperatures_celsius": [41, 49, 37, 48],
+    "controller_processes_remaining": false,
+    "startup_installation": false
+  },
+  "source_sha256": "d016e6debdaa35aab2471a3f7e58560575671b51be55aa0e868d313403adaa47",
+  "limitations": [
+    "No long-term lifetime, thermal-load, electrical waveform, or quantitative acoustic validation",
+    "Transient standard CLI Below minimum indications can occur during low-speed modulation",
+    "Vendor alarm settings were not changed; complete coexistence with platform control is not guaranteed",
+    "Watchdog tests stopped only the monitor, not both processes or the OS",
+    "Observed recovery times are measurements, not guaranteed latency bounds",
+    "Raw serial logs and proprietary firmware are not included"
+  ]
+}

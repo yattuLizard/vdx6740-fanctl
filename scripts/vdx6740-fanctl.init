@@ -1,0 +1,75 @@
+#!/bin/sh
+# SysV init service for the verified NOS 6.0.2h appliance. No automatic retries.
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+PYTHON=/usr/local/python/3.3.2/bin/python3
+PROGRAM=/usr/local/lib/vdx6740-fanctl/vdx6740_fanctl.py
+PIDFILE=/var/run/vdx6740-fanctl.pid
+LOGFILE=/var/log/vdx6740-fanctl.log
+umask 077
+
+running() {
+    [ -f "$PIDFILE" ] || return 1
+    pid=`cat "$PIDFILE"`
+    case "$pid" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$pid" -gt 1 ] || return 1
+    kill -0 "$pid" 2>/dev/null || return 1
+    [ -r "/proc/$pid/cmdline" ] || return 1
+    command_line=`tr '\000' ' ' < "/proc/$pid/cmdline"`
+    case "$command_line" in
+        "$PYTHON $PROGRAM --preset quiet --continuous "*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+case "$1" in
+    start)
+        if running; then
+            echo "vdx6740-fanctl already running (pid $pid)"
+            exit 0
+        fi
+        [ -x "$PYTHON" ] && [ -r "$PROGRAM" ] || exit 1
+        # Readiness wait happens in the background; boot does not wait for it.
+        nohup "$PYTHON" "$PROGRAM" --preset quiet --continuous \
+            --boot-wait 300 --log-file "$LOGFILE" </dev/null >/dev/null 2>&1 &
+        new_pid=$!
+        printf '%s\n' "$new_pid" > "$PIDFILE"
+        sleep 1
+        if running; then
+            echo "vdx6740-fanctl started (pid $pid)"
+            exit 0
+        fi
+        echo "vdx6740-fanctl failed to start; inspect $LOGFILE"
+        exit 1
+        ;;
+    stop)
+        if ! running; then
+            echo "vdx6740-fanctl is not running"
+            exit 0
+        fi
+        kill -TERM "$pid" || exit 1
+        count=0
+        while running && [ "$count" -lt 20 ]; do
+            sleep 1
+            count=`expr "$count" + 1`
+        done
+        if running; then
+            echo "vdx6740-fanctl did not exit; high-cooling recovery may need inspection"
+            exit 1
+        fi
+        rm -f "$PIDFILE"
+        echo "vdx6740-fanctl stopped; high cooling is the stop/fault fallback"
+        ;;
+    status)
+        if running; then
+            echo "vdx6740-fanctl running (pid $pid)"
+            exit 0
+        fi
+        echo "vdx6740-fanctl is not running"
+        exit 3
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|status}"
+        exit 2
+        ;;
+esac

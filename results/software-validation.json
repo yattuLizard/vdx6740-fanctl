@@ -1,0 +1,27 @@
+{
+  "feature": "temperature-driven target RPM with three presets",
+  "source_sha256": "327aea154475725974aeebb4e22ed5e20896e43753c66a3ac2919b953950ccbd",
+  "hardware_baseline_file": "results/fixed-rpm-tested.py",
+  "hardware_baseline_sha256": "d016e6debdaa35aab2471a3f7e58560575671b51be55aa0e868d313403adaa47",
+  "hardware_validation_of_new_feature": "Quiet preset at observed 50 C; 120s finite test and continuous runtime; not all thermal transitions",
+  "deployment_of_new_feature": "Running quiet continuously with SysV startup links; full reboot not performed",
+  "hardware_record": "results/quiet-deployment.json",
+  "local_validation": {
+    "python": "3.10.7",
+    "unit_tests": 43,
+    "result": "passed",
+    "production_source_python_3_3_syntax": "parsed",
+    "external_hardware_and_process_io": "mocked",
+    "preset_listing_cli_on_windows": "passed",
+    "coverage_notes": [
+      "Temperature boundaries, immediate increases and staged cooling dwell",
+      "Maximum of four sensors and both strategy transition directions",
+      "All fans enabled before changing actuator strategy",
+      "EOF, invalid commands and heartbeat timeout restore high in simulation",
+      "Overheat, telemetry failure, target miss and platform high request abort",
+      "Fixed RPM tracking and post-restoration read failures",
+      "Continuous operation beyond the finite default and heartbeat recovery without a lease",
+      "Read-only bounded boot wait, interrupts and preset-only continuous CLI"
+    ]
+  }
+}

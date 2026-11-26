@@ -1,0 +1,85 @@
+{
+  "test_date": "2026-11-05",
+  "finite_quiet_test": {
+    "source_sha256": "da241d43fda8d29d7f154ae21c9a8c0173c2d92a74ff814447120c4677584ec0",
+    "duration_seconds": 120,
+    "target_rpm": 3000,
+    "mean_rpm_last_20_samples": [
+      3017.0,
+      2986.4
+    ],
+    "min_rpm_last_20_samples": [
+      3017,
+      2963
+    ],
+    "max_rpm_last_20_samples": [
+      3017,
+      2989
+    ],
+    "maximum_temperature_celsius": 50,
+    "tracking": true,
+    "normal_restoration": true
+  },
+  "continuous_snapshot": {
+    "sample_count": 67,
+    "pwm": 25,
+    "reboot_performed": false,
+    "debug": "Debug Level : 0",
+    "boot_links_valid": true,
+    "error_events": [],
+    "current_rpm": [
+      3017,
+      2989
+    ],
+    "boot_ready_logged": true,
+    "enable": 3,
+    "current_temperatures": [
+      41,
+      50,
+      38,
+      48
+    ],
+    "source_sha256": "327aea154475725974aeebb4e22ed5e20896e43753c66a3ac2919b953950ccbd",
+    "highest_logged_temperature": 50,
+    "latest_sample": {
+      "seconds": 330.3,
+      "preset": "quiet",
+      "rpm": [
+        3017,
+        3017
+      ],
+      "event": "sample",
+      "strategy": "enable_pwm",
+      "control_temperature": 50,
+      "temperatures": [
+        41,
+        50,
+        38,
+        48
+      ],
+      "profile": 25,
+      "target": 3000,
+      "duty": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "autostart": {
+    "system": "SysV init, NOS 6.0.2h",
+    "start_runlevel": 3,
+    "start_link": "/etc/rc.d/rc3.d/S99zz-vdx6740-fanctl",
+    "stop_runlevels": [
+      0,
+      1,
+      6
+    ],
+    "init_sha256": "62357a8428eae0090dc916740b9b492ad54d48a1ae9bb8523f78c167da3a2b59",
+    "service_start_and_duplicate_start_verified": true,
+    "full_reboot_test_performed": false
+  },
+  "limitations": [
+    "Only quiet preset at observed temperature was exercised on hardware",
+    "All thermal boundaries, long-term thermal behavior and reboot startup remain untested"
+  ]
+}
