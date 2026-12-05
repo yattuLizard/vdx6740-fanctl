@@ -19,7 +19,6 @@ The fixed-RPM version was confirmed to run on the switch's own Python 3.3.2. The
 
 The documents below are in Japanese.
 
-- [Technical write-up: from register analysis to synchronized measurement and RPM control](docs/analysis.ja.md)
 - [Temperature-driven control and the three presets](docs/thermal-control.ja.md)
 - [Continuous operation and autostart on NOS](docs/service.ja.md)
 - [Summary data from hardware tests](results/hardware-summary.json)
@@ -134,7 +133,7 @@ The highest temperature during control was 51°C. After sending `SIGSTOP` to the
 
 PSU2 already showed a fault before the test started. These results do not substitute for testing with healthy redundant power supplies or under high load.
 
-After the 2,400 and 2,600 RPM tests, the control method above normal-mode speed and the way holding accuracy is judged and recorded were changed. The low-speed control was not changed. The [technical write-up](docs/analysis.ja.md) (Japanese) records the test order, failed attempts, and why the pass criteria were changed.
+After the 2,400 and 2,600 RPM tests, the control method above normal-mode speed and the way holding accuracy is judged and recorded were changed. The low-speed control was not changed.
 
 ## Tests on a development PC
 
