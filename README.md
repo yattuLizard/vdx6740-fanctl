@@ -2,6 +2,8 @@
 
 [![Gitleaks](https://github.com/yattuLizard/vdx6740-fanctl/actions/workflows/gitleaks.yml/badge.svg?branch=main)](https://github.com/yattuLizard/vdx6740-fanctl/actions/workflows/gitleaks.yml)
 
+日本語 | [English](README.en.md)
+
 > [!WARNING]
 > This is an experimental, unofficial fan controller for the Brocade VDX 6740. Direct hardware register manipulation may interfere with the built-in thermal management and cause overheating, hardware damage, or network outages.
 >
