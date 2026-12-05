@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+  <title id="title">Temperature presets</title>
+  <desc id="desc">Step curves for quiet, balanced and cooling presets, showing target RPM on temperature rise. Abort at 55 degrees Celsius. These are settings, not measured thermal characteristics.</desc>
+  <rect width="800" height="420" rx="12" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#243247">
+    <text x="28" y="34" font-size="22" font-weight="bold">Temperature presets</text>
+    <text x="28" y="57" font-size="13" fill="#526175">Rising temperature · highest of four sensors</text>
+    <text x="80" y="79" font-size="12" fill="#526175">Target RPM</text>
+    <line x1="80" y1="316" x2="720" y2="316" stroke="#e1e7ee"/>
+    <text x="70" y="321" text-anchor="end" font-size="12">2,000</text>
+    <line x1="80" y1="256" x2="720" y2="256" stroke="#e1e7ee"/>
+    <text x="70" y="261" text-anchor="end" font-size="12">3,000</text>
+    <line x1="80" y1="196" x2="720" y2="196" stroke="#e1e7ee"/>
+    <text x="70" y="201" text-anchor="end" font-size="12">4,000</text>
+    <line x1="80" y1="136" x2="720" y2="136" stroke="#e1e7ee"/>
+    <text x="70" y="141" text-anchor="end" font-size="12">5,000</text>
+    <line x1="80" y1="76" x2="720" y2="76" stroke="#e1e7ee"/>
+    <text x="70" y="81" text-anchor="end" font-size="12">6,000</text>
+    <line x1="80" y1="316" x2="80" y2="321" stroke="#8292a5"/>
+    <text x="80" y="339" text-anchor="middle" font-size="12">35°</text>
+    <line x1="240" y1="316" x2="240" y2="321" stroke="#8292a5"/>
+    <text x="240" y="339" text-anchor="middle" font-size="12">40°</text>
+    <line x1="400" y1="316" x2="400" y2="321" stroke="#8292a5"/>
+    <text x="400" y="339" text-anchor="middle" font-size="12">45°</text>
+    <line x1="560" y1="316" x2="560" y2="321" stroke="#8292a5"/>
+    <text x="560" y="339" text-anchor="middle" font-size="12">50°</text>
+    <line x1="720" y1="316" x2="720" y2="321" stroke="#8292a5"/>
+    <text x="720" y="339" text-anchor="middle" font-size="12">55°</text>
+    <line x1="80" y1="316" x2="720" y2="316" stroke="#8292a5"/>
+    <line x1="80" y1="76" x2="80" y2="316" stroke="#8292a5"/>
+    <text x="400" y="362" text-anchor="middle" font-size="13">Highest sensor temperature (°C)</text>
+    <path d="M 80 256 H 304 V 196 H 432 V 136 H 528 V 76 H 720" fill="none" stroke="#b35b00" stroke-width="3" stroke-dasharray="2 5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 80 280 H 400 V 256 H 496 V 196 H 560 V 136 H 624 V 76 H 720" fill="none" stroke="#275da8" stroke-width="3" stroke-dasharray="9 5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 80 292 H 496 V 280 H 560 V 256 H 624 V 196 H 656 V 136 H 688 V 76 H 720" fill="none" stroke="#087f74" stroke-width="3"  stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="720" y1="76" x2="720" y2="316" stroke="#b42318" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="711" y="70" fill="#b42318" text-anchor="end" font-size="12" font-weight="bold">55°C: abort</text>
+    <line x1="95" y1="391" x2="134" y2="391" stroke="#087f74" stroke-width="3" />
+    <text x="143" y="396" font-size="14">quiet</text>
+    <line x1="313" y1="391" x2="352" y2="391" stroke="#275da8" stroke-width="3" stroke-dasharray="9 5"/>
+    <text x="361" y="396" font-size="14">balanced</text>
+    <line x1="530" y1="391" x2="569" y2="391" stroke="#b35b00" stroke-width="3" stroke-dasharray="2 5"/>
+    <text x="578" y="396" font-size="14">cooling</text>
+  </g>
+</svg>
