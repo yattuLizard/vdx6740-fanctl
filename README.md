@@ -1,5 +1,7 @@
 # VDX6740 Experimental Fan Controller
 
+[![Gitleaks](https://github.com/yattuLizard/vdx6740-fanctl/actions/workflows/gitleaks.yml/badge.svg?branch=main)](https://github.com/yattuLizard/vdx6740-fanctl/actions/workflows/gitleaks.yml)
+
 Brocade VDX 6740の実機解析を基に作成した実験用ファン制御プログラムです。固定RPMの指定と、温度に応じて目標RPMを変える3つのプリセットに対応します。通常以下の回転数ではファンの有効ビットを断続制御し、通常以上では通常／高速モードを切り替えます。
 
 固定RPM版は装置上のPython 3.3.2で動作を確認しました。温度連動版も静音プリセットで120秒試験し、その後、連続運転を開始しました。確認時の最高温度50℃では目標3,000RPMを選びました。温度境界をまたぐ制御方式の切替や、全プリセットの熱特性を実機で検証したわけではありません。
